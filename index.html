@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio | Administración de Sistemas Informáticos</title>
+    <style>
+        /* Variables de diseño */
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-hover: #0284c7;
+            --border: #334155;
+        }
+
+        /* Estilos base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Navegación */
+        header {
+            background-color: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--accent);
+            font-family: monospace;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Secciones generales */
+        section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--accent);
+            padding-left: 1rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .hero-tag {
+            font-family: monospace;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            max-width: 650px;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--bg-dark);
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+            color: var(--text-main);
+        }
+
+        /* Cuadrícula de Habilidades / Áreas */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+        }
+
+        .card h3 {
+            color: var(--accent);
+            margin-bottom: 0.75rem;
+            font-size: 1.25rem;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            background-color: rgba(56, 189, 248, 0.1);
+            color: var(--accent);
+            padding: 0.25rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-family: monospace;
+        }
+
+        /* Proyectos */
+        .project-links {
+            margin-top: 1rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .project-links a {
+            color: var(--text-main);
+            font-size: 0.9rem;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .project-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Contacto y Footer */
+        .contact-box {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 2.5rem;
+            text-align: center;
+        }
+
+        .contact-box p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            max-width: 600px;
+            margin-inline: auto;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Responsividad */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">~/admin-sistemas</div>
+            <ul class="nav-links">
+                <li><a href="#perfil">Perfil</a></li>
+                <li><a href="#competencias">Competencias</a></li>
+                <li><a href="#proyectos">Proyectos</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Presentación -->
+        <section id="perfil" class="hero">
+            <span class="hero-tag">$ whoami</span>
+            <h1>Michael Steven Gonzalez</h1>
+            <p>
+                Estudiante/Profesional en <strong>Administración de Sistemas Informáticos</strong>.
+                Enfocado en la gestión de infraestructura tecnológica, bases de datos, despliegue de servicios
+                en la nube y alineación de soluciones TI con objetivos organizacionales.
+            </p>
+            <a href="#proyectos" class="btn">Ver Proyectos</a>
+        </section>
+
+        <!-- Competencias Técnicas y de Gestión -->
+        <section id="competencias">
+            <h2>Áreas de Especialización</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <h3>Infraestructura y Servidores</h3>
+                    <p>Administración de sistemas operativos, virtualización y automatización de entornos mediante
+                        contenedores.</p>
+                    <div class="tags">
+                        <span class="tag">Linux / Ubuntu</span>
+                        <span class="tag">Docker</span>
+                        <span class="tag">Windows Server</span>
+                        <span class="tag">Redes / TCP-IP</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Bases de Datos y Cloud</h3>
+                    <p>Diseño, optimización, consultas complejas y despliegue de arquitecturas de datos relacionales y
+                        NoSQL.</p>
+                    <div class="tags">
+                        <span class="tag">PostgreSQL</span>
+                        <span class="tag">SQLite</span>
+                        <span class="tag">Firebase / Firestore</span>
+                        <span class="tag">SQL</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Gestión y Desarrollo TI</h3>
+                    <p>Planificación de proyectos tecnológicos, desarrollo web, control de versiones y soporte
+                        operativo.</p>
+                    <div class="tags">
+                        <span class="tag">Git / GitHub</span>
+                        <span class="tag">HTML / CSS / JS</span>
+                        <span class="tag">Gestión de Proyectos</span>
+                        <span class="tag">Seguridad Informática</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Proyectos Destacados -->
+        <section id="proyectos">
+            <h2>Proyectos Académicos y Técnicos</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <h3>Arquitectura de Bases de Datos Distribuidas</h3>
+                    <p>Implementación de contenedores en Docker con instancias de PostgreSQL, manejo de datos JSON,
+                        optimización de consultas JOIN y replicación.</p>
+                    <div class="tags">
+                        <span class="tag">PostgreSQL</span>
+                        <span class="tag">Docker</span>
+                        <span class="tag">DBeaver</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="#" target="_blank">Repositorio GitHub</a>
+                        <a href="#" target="_blank">Documentación</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Aplicación Web Progresiva (PWA)</h3>
+                    <p>Desarrollo de una aplicación web con almacenamiento local persistente para operación offline y
+                        sincronización de datos en la nube.</p>
+                    <div class="tags">
+                        <span class="tag">IndexedDB</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">Firebase</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="#" target="_blank">Ver Demo</a>
+                        <a href="#" target="_blank">Código Fuente</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Despliegue y Administración Web</h3>
+                    <p>Configuración de dominios personalizados, alojamiento web, gestión de certificados SSL y
+                        monitoreo de disponibilidad de servicios.</p>
+                    <div class="tags">
+                        <span class="tag">DNS</span>
+                        <span class="tag">Hosting</span>
+                        <span class="tag">Seguridad Web</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="#" target="_blank">Detalles Técnicos</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contacto -->
+        <section id="contacto">
+            <h2>Contacto</h2>
+            <div class="contact-box">
+                <p>¿Buscas apoyo en administración de sistemas, gestión de bases de datos o proyectos de infraestructura
+                    TI? Hablemos.</p>
+                <a href="mailto:tu.correo@ejemplo.com" class="btn">Enviar Correo</a>
+                <div class="project-links" style="justify-content: center; margin-top: 1.5rem;">
+                    <a href="https://github.com/tu-usuario" target="_blank">GitHub</a>
+                    <a href="https://linkedin.com/in/tu-usuario" target="_blank">LinkedIn</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Michael Steven Gonzalez — Administración de Sistemas Informáticos</p>
+    </footer>
+
+</body>
+
+</html>
